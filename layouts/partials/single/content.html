@@ -1,3 +1,4 @@
+{{ if not .Params.pm_coaching }}
 <section class="section is-medium">
   <div class="container">
     <div class="columns">
@@ -16,6 +17,7 @@
     {{- end }}
   </div>
 </section>
+{{ end }}
 {{ if .Params.image }}
 <div class="image">
   <img src="{{ .Params.Image }}" alt="{{ .Title }}">
@@ -37,10 +39,6 @@
   {{ partial "biz/pmc/section3.html" . }}
   {{ partial "biz/pmc/section4.html" . }}
   {{ partial "biz/pmc/section5.html" . }}
-  {{ partial "biz/pmc/section6.html" . }}
-  {{ partial "biz/pmc/section7.html" . }}
-  {{ partial "biz/pmc/section8.html" . }}
-  {{ partial "biz/pmc/section9.html" . }}
   {{ partial "biz/pmc/contact.html" . }}
   {{ .Content }}
 {{ else if .Params.met_apps }}

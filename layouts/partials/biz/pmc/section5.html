@@ -1,54 +1,38 @@
-{{ $section := .Site.Params.pmCoaching.section5 }}
-{{- $values    := index $section "values" }}
-{{- $services    := index $section "services" }}
+{{- $section := .Site.Params.pmCoaching.section5 }}
 
 <section class="section section-primary">
   <div class="container">
-    <div class="title-wrapper has-text-centered">
-      <h2 class="title is-2 light-text is-spaced">{{ $section.title }}</h2>
-      <h3 class="subtitle is-5 is-muted">{{ $section.subtitle }}</h3>
+    <div class="title-wrapper has-text-centered" style="max-width: none !important;">
+      <h2 class="title is-2 is-spaced has-text-white">{{ $section.title }}</h2>
       <div class="divider is-centered"></div>
     </div>
     <div class="content-wrapper">
-      <h3 class="subtitle has-text-weight-bold has-text-centered has-text-white">
-        {{ $section.value }}
-      </h3>
-      <div class="columns is-multiline">
-        {{ range $values }}
-        <div class="column is-one-third">
+      <div class="columns">
+        <div class="column is-8 is-offset-2">
           <div class="card">
+            <div class="card-image">
+              <figure class="image content is-128x128" style="margin: auto; padding: 10px;">
+                <img class="is-rounded" src="/images/team/fukami.png" alt="{{ $section.name }}"/>
+              </figure>
+            </div>
             <div class="card-content">
-              <div class="content has-text-centered is-secondary has-text-weight-bold">
-                {{ .item }}
+              <div class="content has-text-centered">
+                <div class="title is-3">{{ $section.name }}<br><span class="title is-5">{{ $section.nameEng }}</span></div>
+                <div class="is-primary has-text-weight-bold">{{ $section.position }}</div>
               </div>
-            </div>
-          </div>
-        </div>
-        {{ end }}
-      </div>
-
-      <h3 class="subtitle has-text-weight-bold has-text-centered has-text-white">
-        {{ $section.service }}
-      </h3>
-      <div class="columns is-multiline">
-        {{ range $services }}
-        <div class="column is-half">
-          <div class="card">
-            <div class="card-header">
-              <div class="card-header-title">{{ .title }}</div>
-            </div>
-            <div class="card-content">
+              <div class="content">{{ $section.description | safeHTML }}</div>
               <div class="content">
-                {{ .description | safeHTML }}
+                <div class="has-text-weight-bold">{{ $section.careerTitle }}</div>
+                <ul>{{ range $section.career }}<li>{{ .title }}</li>{{ end }}</ul>
+                <div class="has-text-weight-bold">著書</div>
+                <ul>{{ range $section.books }}<li>{{ .title }}</li>{{ end }}</ul>
+                <div class="has-text-weight-bold">研修・サービス実績</div>
+                <ul>{{ range $section.works }}<li>{{ .title }}</li>{{ end }}</ul>
               </div>
             </div>
           </div>
         </div>
-        {{ end }}
       </div>
-      <div class="content subtitle has-text-centered has-text-white">
-        {{ $section.message }}
-      </div>      
     </div>
   </div>
 </section>

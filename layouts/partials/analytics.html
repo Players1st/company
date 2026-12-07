@@ -6,8 +6,10 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-+
   gtag('config', '{{ . }}');
+  {{- with $.Site.Params.googleAdsID }}
+  gtag('config', '{{ . }}');
+  {{- end }}
 </script>
 {{ end }}
 {{ end }}

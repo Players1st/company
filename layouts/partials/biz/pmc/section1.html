@@ -1,25 +1,12 @@
-{{- $section := .Site.Params.pmCoaching.section1 }}
-{{- $title    := index $section "title" }}
-{{- $hero    := index $section "hero" }}
-{{- $contents    := index $section "contents" }}
+{{- $hero := .Site.Params.pmCoaching.section1.hero }}
 
-<section class="section section-secondary">
-  <div class="container">
-    <h2 class="title is-2 is-spaced has-text-centered has-text-white">
-      {{ $hero.title }}
-    </h2>
-    <h3 class="subtitle is-spaced is-5 has-text-centered">
-      {{ $hero.subtitle | safeHTML}}
-    </h3>
-    <h4 class="has-text-centered has-text-white is-primary is-size-5">
-      {{ $hero.description | safeHTML }}
-    </h4>
-  </div>
+<section class="section section-secondary is-medium">
   <div class="container has-text-centered">
-    <a href="#contact">
-      <button class="button cta primary-btn raised is-clear mt-40">
-        {{ $hero.buttontext }}
-      </button>
-    </a>
+    <p class="has-text-white has-text-weight-bold mb-4">{{ $hero.label }}</p>
+    <h1 class="title is-2 is-size-4-mobile is-spaced has-text-white">{{ $hero.title | safeHTML }}</h1>
+    <h2 class="subtitle is-5 is-spaced has-text-white">{{ $hero.subtitle | safeHTML }}</h2>
+    <p class="has-text-white is-size-5">{{ $hero.description }}</p>
+    <a href="#contact" class="button cta primary-btn raised is-clear mt-40" style="height: auto !important; white-space: normal; line-height: 1.6 !important; padding-top: 12px !important; padding-bottom: 12px !important;">{{ $hero.buttontext }}</a>
+    <p class="has-text-white is-size-7 mt-4">{{ $hero.note }}</p>
   </div>
 </section>

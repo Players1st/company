@@ -1,27 +1,42 @@
 {{- $section := .Site.Params.pmCoaching.section4 }}
-{{- $contents    := index $section "contents" }}
 
 <section class="section section-light-grey">
   <div class="container">
-    <div class="title-wrapper has-text-centered">
+    <div class="title-wrapper has-text-centered" style="max-width: none !important;">
       <h2 class="title is-2 is-spaced">{{ $section.title }}</h2>
       <h3 class="subtitle is-5 is-muted">{{ $section.subtitle }}</h3>
       <div class="divider is-centered"></div>
     </div>
     <div class="content-wrapper">
       <div class="columns is-multiline">
-        {{ range $contents }}
-        <div class="column is-half">
-          <div class="card">
+        {{- range $i, $step := $section.steps }}
+        <div class="column is-one-third">
+          <div class="card" style="height: 100%;">
             <div class="card-content">
-              <div class="content has-text-weight-bold is-primary">{{ .description }}</div>
+              <div class="content has-text-centered"><span class="tag is-medium">STEP {{ add $i 1 }}</span></div>
+              <div class="content has-text-centered is-size-5 has-text-weight-bold">{{ $step.title }}</div>
+              <div class="content">{{ $step.description }}</div>
             </div>
           </div>
         </div>
-        {{ end }}
+        {{- end }}
       </div>
-      <div class="content subtitle has-text-centered has-text-weight-bold">
-        {{ $section.message }}
+      <p class="has-text-centered has-text-weight-bold mt-5 mb-6">{{ $section.approach }}</p>
+
+      <h3 class="subtitle is-4 has-text-centered">{{ $section.benefitsTitle }}</h3>
+      <div class="columns is-multiline">
+        {{- range $section.benefits }}
+        <div class="column is-one-third">
+          <div class="card" style="height: 100%;">
+            <div class="card-header">
+              <div class="card-header-title">{{ .target }}</div>
+            </div>
+            <div class="card-content">
+              <div class="content">{{ .description }}</div>
+            </div>
+          </div>
+        </div>
+        {{- end }}
       </div>
     </div>
   </div>
