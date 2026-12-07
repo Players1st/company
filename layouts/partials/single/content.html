@@ -34,6 +34,7 @@
   {{ partial "biz/aws/contact.html" . }}
   {{ .Content }}
 {{ else if .Params.pm_coaching }}
+  {{ partial "biz/pmc/style.html" . }}
   {{ partial "biz/pmc/section1.html" . }}
   {{ partial "biz/pmc/section2.html" . }}
   {{ partial "biz/pmc/section3.html" . }}
