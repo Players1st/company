@@ -11,7 +11,7 @@
       <div class="columns is-multiline">
         {{- range $i, $step := $section.steps }}
         <div class="column is-one-third">
-          <div class="card" style="height: 100%;">
+          <div class="card pmc-card" style="height: 100%;">
             <div class="card-content">
               <div class="content has-text-centered"><span class="tag is-medium">STEP {{ add $i 1 }}</span></div>
               <div class="content has-text-centered is-size-5 has-text-weight-bold">{{ $step.title }}</div>
@@ -27,7 +27,7 @@
       <div class="columns is-multiline">
         {{- range $section.benefits }}
         <div class="column is-one-third">
-          <div class="card" style="height: 100%;">
+          <div class="card pmc-card" style="height: 100%;">
             <div class="card-header">
               <div class="card-header-title">{{ .target }}</div>
             </div>

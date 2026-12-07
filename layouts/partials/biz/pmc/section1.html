@@ -1,12 +1,12 @@
 {{- $hero := .Site.Params.pmCoaching.section1.hero }}
 
-<section class="section section-secondary is-medium">
+<section class="section section-secondary is-medium pmc-dark">
   <div class="container has-text-centered">
     <p class="has-text-white has-text-weight-bold mb-4">{{ $hero.label }}</p>
     <h1 class="title is-2 is-size-4-mobile is-spaced has-text-white">{{ $hero.title | safeHTML }}</h1>
     <h2 class="subtitle is-5 is-spaced has-text-white">{{ $hero.subtitle | safeHTML }}</h2>
-    <p class="has-text-white is-size-5">{{ $hero.description }}</p>
+    <p class="pmc-lead is-size-5">{{ $hero.description }}</p>
     <a href="#contact" class="button cta primary-btn raised is-clear mt-40" style="height: auto !important; white-space: normal; line-height: 1.6 !important; padding-top: 12px !important; padding-bottom: 12px !important;">{{ $hero.buttontext }}</a>
-    <p class="has-text-white is-size-7 mt-4">{{ $hero.note }}</p>
+    <p class="has-text-white pmc-note mt-4">{{ $hero.note }}</p>
   </div>
 </section>
