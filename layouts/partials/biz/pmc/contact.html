@@ -1,7 +1,7 @@
 {{- $contact := .Site.Params.pmCoaching.contact }}
 
 <section id="contact" class="section section-light-grey">
-  <div class="title-wrapper has-text-centered">
+  <div class="title-wrapper has-text-centered" style="max-width: none !important;">
     <h2 class="title is-2 is-spaced">{{ $contact.title }}</h2>
     <h3 class="subtitle is-5 is-muted">{{ $contact.subtitle }}</h3>
     <div class="divider is-centered"></div>
@@ -10,7 +10,7 @@
     <div class="content has-text-centered has-text-grey">{{ $contact.message }}</div>
     <div class="columns">
       <div class="column is-6 is-offset-3">
-        <form action="https://formspree.io/f/{{ .Site.Params.formspreePMCID }}" method="POST">
+        <form id="pmc-form" action="https://formspree.io/f/{{ .Site.Params.formspreePMCID }}" method="POST">
           <div class="columns is-multiline">
             <div class="column is-6">
               <input type="text" name="name" class="input is-medium" placeholder="氏名" required="">
@@ -18,11 +18,14 @@
             <div class="column is-6">
               <input type="email" name="email" class="input is-medium" placeholder="メールアドレス" required="">
             </div>
-            <div class="column is-12">
-              <input type="text" name="company" class="input is-medium" placeholder="会社名（任意）">
+            <div class="column is-6">
+              <input type="text" name="company" class="input is-medium" placeholder="会社名" required="">
+            </div>
+            <div class="column is-6">
+              <input type="text" name="role" class="input is-medium" placeholder="役職（任意）">
             </div>
             <div class="column is-12">
-              <textarea name="message" class="textarea" rows="10" placeholder="セッションで扱いたいテーマや状況をお知らせください" required=""></textarea>
+              <textarea name="message" class="textarea" rows="6" placeholder="現在の課題やご相談内容（箇条書きでかまいません）" required=""></textarea>
             </div>
             {{ if .Site.Params.googleRecaptchaKey }}
               <div class="column is-12">
@@ -30,12 +33,60 @@
                 <br/>
               </div>
             {{ end }}
-            <div class="form-footer has-text-centered mt-10">
+            <input type="hidden" name="_subject" value="【PM伴走LP】無料壁打ち・PM体制診断の申し込み">
+            <div class="column is-12 has-text-centered is-size-7">送信により<a href="/privacy/">プライバシーポリシー</a>に同意いただいたものとします。</div>
+            <div class="column is-12 form-footer has-text-centered mt-10">
               <button type="submit" value="Submit" class="button cta primary-btn raised is-clear">{{ $contact.buttonText }}</button>
             </div>
           </div>
         </form>
+        <p id="pmc-form-error" class="has-text-centered has-text-danger mt-4" role="alert" hidden></p>
+        <div id="pmc-form-thanks" class="notification is-success has-text-centered" role="status" hidden>
+          お申し込みありがとうございます。内容を確認のうえ、日程調整のご連絡をします。
+        </div>
       </div>
     </div>
   </div>
 </section>
+
+<script>
+// 送信が成功したときだけ GA4 に generate_lead を送る（Google 広告はこのイベントをインポートする）
+(function () {
+  var form = document.getElementById('pmc-form');
+  var thanks = document.getElementById('pmc-form-thanks');
+  var error = document.getElementById('pmc-form-error');
+  if (!form || !window.fetch) return;
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var button = form.querySelector('button[type="submit"]');
+    var data = new FormData(form);
+    error.hidden = true;
+    if (form.querySelector('.g-recaptcha') && !data.get('g-recaptcha-response')) {
+      error.textContent = '「私はロボットではありません」にチェックを入れてください。';
+      error.hidden = false;
+      return;
+    }
+    button.disabled = true;
+
+    fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+      .then(function (response) {
+        if (!response.ok) {
+          // 画面内送信が受け付けられない場合は、通常の送信に切り替えて申し込みを取りこぼさない
+          HTMLFormElement.prototype.submit.call(form);
+          return;
+        }
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'generate_lead', { form_id: 'pm_coaching' });
+        }
+        form.hidden = true;
+        thanks.hidden = false;
+      })
+      .catch(function () {
+        button.disabled = false;
+        error.textContent = '送信できませんでした。通信状況を確認して、もう一度お試しください。';
+        error.hidden = false;
+      });
+  });
+})();
+</script>

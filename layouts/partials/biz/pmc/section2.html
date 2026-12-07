@@ -1,28 +1,24 @@
 {{- $section := .Site.Params.pmCoaching.section2 }}
-{{- $contents    := index $section "contents" }}
 
 <section class="section section-feature-grey">
   <div class="container">
-    <div class="title-wrapper has-text-centered">
+    <div class="title-wrapper has-text-centered" style="max-width: none !important;">
       <h2 class="title is-2 is-spaced">{{ $section.title }}</h2>
-      <h3 class="subtitle is-5">{{ $section.subtitle }}</h3>
       <div class="divider is-centered"></div>
     </div>
     <div class="content-wrapper">
       <div class="columns is-multiline">
-        {{- range $contents }}
+        {{- range $section.contents }}
         <div class="column is-half">
-          <div class="card">
+          <div class="card" style="height: 100%;">
             <div class="card-content">
-              <div class="content has-text-danger">{{ .sentence }}</div>
+              <div class="content has-text-weight-bold">{{ .sentence }}</div>
             </div>
           </div>
         </div>
         {{- end }}
       </div>
-      <div class="card-content subtitle has-text-centered has-text-weight-bold">
-        {{ $section.message }}
-      </div>
+      <div class="card-content subtitle has-text-centered has-text-weight-bold">{{ $section.message }}</div>
     </div>
   </div>
 </section>
