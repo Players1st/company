@@ -113,6 +113,12 @@ params:
       text: AIを活用しながら、ユーザーの困りごとを解決するため、複数のサービスを同時並行に検証しています。開発中のサービスをご紹介します。
       url: https://showcase.p1st.app/
       buttonText: サービス紹介
+    - title: Tokyo Update
+      subtitle: AIが記事を書く、東京23区のローカルメディア
+      icon: tokyo-update
+      text: AIが記事を執筆し、運営者が確認して公開するWebメディアです。街のイベントや新店、暮らしの制度など、東京23区の「小さな変化」をお届けします。
+      url: https://tokyo-update.com/
+      buttonText: サイトを見る
     # - title: フットサルメット
     #   subtitle: フットサルSNSアプリ
     #   icon: futsalmet
