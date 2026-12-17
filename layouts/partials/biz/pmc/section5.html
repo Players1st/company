@@ -25,7 +25,7 @@
                 <div class="has-text-weight-bold">{{ $section.careerTitle }}</div>
                 <ul>{{ range $section.career }}<li>{{ .title }}</li>{{ end }}</ul>
                 <div class="has-text-weight-bold">著書</div>
-                <ul>{{ range $section.books }}<li>{{ .title }}</li>{{ end }}</ul>
+                <ul>{{ range $b := $section.books }}<li>{{ with $b.url }}<a href="{{ . }}" target="_blank" rel="sponsored noopener">{{ $b.title }}</a>{{ else }}{{ $b.title }}{{ end }}</li>{{ end }}</ul>
                 <div class="has-text-weight-bold">研修・サービス実績</div>
                 <ul>{{ range $section.works }}<li>{{ .title }}</li>{{ end }}</ul>
               </div>

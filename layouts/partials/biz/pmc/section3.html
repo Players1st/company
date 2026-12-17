@@ -19,7 +19,14 @@
         </div>
         {{- end }}
       </div>
-      <p class="has-text-centered pmc-lead is-size-5 mt-5">{{ $section.message }}</p>
+      <p class="has-text-centered pmc-lead is-size-5 mt-5">
+        {{- if and $section.bookTitle $section.bookUrl -}}
+          {{- $link := printf `<a href="%s" target="_blank" rel="sponsored noopener">%s</a>` $section.bookUrl (htmlEscape $section.bookTitle) -}}
+          {{- replace (htmlEscape $section.message) (htmlEscape $section.bookTitle) $link | safeHTML -}}
+        {{- else -}}
+          {{- $section.message -}}
+        {{- end -}}
+      </p>
     </div>
   </div>
 </section>
