@@ -42,7 +42,7 @@
                 <div class="has-text-weight-bold">著書</div>
                 <ul>
                   {{ range $books }}
-                    <li style="list-style: none;">{{ .title }}</li>
+                    <li style="list-style: none;">{{ if .url }}<a href="{{ .url }}" target="_blank" rel="sponsored noopener">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</li>
                   {{ end }}
                 </ul>
                 <div class="has-text-weight-bold">研修実績</div>

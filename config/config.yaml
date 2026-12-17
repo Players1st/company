@@ -298,7 +298,10 @@ params:
                 <p>顧客への成果物としてシステム構成図の作成、動作確認のデモをプレゼンテーションを実施</p><p>講師からプレゼンテーションに対するフィードバックを行う。</p>'
     section5:
       books:
+        - title: 2026年『信頼されるPMの技術と考え方』
+          url: https://link.amazon/B07KJ5A4R
         - title: 2023年「ひとりスタートアップ」
+          url: https://link.amazon/B0c4eMFad
         - title: 2014年「WordPressプロフェッショナル養成読本」技術評論社 AWSの章を担当
         - title: 2010年「よくわかるAmazonEC2/S3入門」技術評論社
       works:
