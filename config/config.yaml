@@ -364,6 +364,8 @@ params:
         - title: スピードと構造化
           description: スピードを重視し、ドキュメントを一元化し、定例は短く。よくある失敗パターンを先回りして避けます。
       message: 著書『信頼されるPMの技術と考え方』の考え方を、あなたの会社の実プロジェクトに当てはめて実践します。
+      bookTitle: 『信頼されるPMの技術と考え方』 # message 内のこの文字列を bookUrl へのリンクにする
+      bookUrl: https://link.amazon/B07KJ5A4R
     section4: # 提供プログラム
       title: 3ヶ月伴走プログラム # 【仮】
       subtitle: 期間や内容は、ご相談に応じて柔軟に設計します。 # 【仮】
@@ -397,7 +399,9 @@ params:
         - title: 上場企業の新規事業・PM・ベンダーコンペの支援
       books:
         - title: 2026年『信頼されるPMの技術と考え方』
+          url: https://link.amazon/B07KJ5A4R
         - title: 2023年「ひとりスタートアップ」
+          url: https://link.amazon/B0c4eMFad
         - title: 2014年「WordPressプロフェッショナル養成読本」技術評論社（AWSの章を担当）
         - title: 2010年「よくわかるAmazonEC2/S3入門」技術評論社
       works:
