@@ -119,6 +119,12 @@ params:
       text: AIが記事を執筆し、運営者が確認して公開するWebメディアです。街のイベントや新店、暮らしの制度など、東京23区の「小さな変化」をお届けします。
       url: https://tokyo-update.com/
       buttonText: サイトを見る
+    - title: LifeShelf
+      subtitle: 暮らしの「気になる」を整理するWebサービスガイド
+      icon: lifeshelf
+      text: 親の介護・認知症・家族の備え・お金の出入りなど、暮らしの気になることを落ち着いて整理し、状況に合うWebサービス・ツールを見つけるためのガイドです。
+      url: https://lifeshelf.jp/
+      buttonText: サイトを見る
     # - title: フットサルメット
     #   subtitle: フットサルSNSアプリ
     #   icon: futsalmet
